@@ -1,0 +1,27 @@
+<div class="search-bar">
+    <mat-form-field appearance="outline" class="search-field">
+        <mat-label> Enter repository name</mat-label>
+        <input matInput [formControl]="searchControl" required (keyup.enter)="onSearch()">
+    </mat-form-field>
+    <div class="results-grid">
+        <button mat-raised-button color="primary" type="button" (click)="onSearch()">Search</button>
+        <button mat-raised-button color="accent" type="button" (click)="showBookmarks()">Show Bookmarks</button>
+    </div>
+
+    <div class="results-grid" *ngIf="results$ | async as results">
+        <mat-card *ngFor="let repo of results" class="repo-card">
+            <div class="card-content">
+                <img [src]="repo.ownerAvatarUrl" alt="Avatar" class="avatar">
+                <div class="repo-info">
+                    <div class="repo-name">{{ repo.name }}</div>
+                    <button mat-stroked-button color="accent" (click)="toggleBookmark(repo)">
+                        <mat-icon [style.color]="repo.bookmarked ? '#FFD600' : '#BDBDBD'">
+                            {{ repo.bookmarked ? 'star' : 'star_border' }}
+                        </mat-icon>
+                        Bookmark
+                    </button>
+                </div>
+            </div>
+        </mat-card>
+    </div>
+</div>

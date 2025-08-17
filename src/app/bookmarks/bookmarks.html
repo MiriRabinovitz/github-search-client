@@ -1,0 +1,16 @@
+<div class="results-grid" *ngIf="bookmarks$ | async as bookmarks">
+  <h2 class="results-title">My Bookmarked</h2>
+
+  <mat-card *ngFor="let repo of bookmarks" class="repo-card">
+    <div class="card-content">
+      <img [src]="repo.ownerAvatarUrl" alt="Avatar" class="avatar">
+      <div class="repo-info">
+        <div class="repo-name">{{ repo.name }}</div>
+        <button mat-stroked-button disabled>
+          <mat-icon style="color: #FFD600;">star</mat-icon>
+          Bookmarked
+        </button>
+      </div>
+    </div>
+  </mat-card>
+</div>

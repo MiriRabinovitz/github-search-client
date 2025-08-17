@@ -3,6 +3,7 @@ import { RenderMode, ServerRoute } from '@angular/ssr';
 export const serverRoutes: ServerRoute[] = [
   {
     path: '**',
-    renderMode: RenderMode.Prerender
+    // לשמור על prerender אפשרי אך קריאות HttpClient יתבצעו רק בדפדפן
+    renderMode: RenderMode.Client
   }
 ];
